@@ -79,19 +79,28 @@
     [HUD showWhileExecuting:@selector(myTask) onTarget:self withObject:nil animated:YES];
 }
 
-- (IBAction)showWithLabelDeterminate:(id)sender {
+- (IBAction)showWithLabelDeterminateRound:(id)sender {
+	[self showWithLabelDeterminateStyle:MBDeterminateStyleRound];
+}
 
-    HUD = [[MBProgressHUD alloc] initWithView:self.navigationController.view];
+- (IBAction)showWithLabelDeterminateBar:(id)sender {
+	[self showWithLabelDeterminateStyle:MBDeterminateStyleBar];
+}
+
+- (void)showWithLabelDeterminateStyle:(MBDeterminateStyle)style {
+
+	HUD = [[MBProgressHUD alloc] initWithView:self.navigationController.view];
 	[self.navigationController.view addSubview:HUD];
-	
-    // Set determinate mode
-    HUD.mode = MBProgressHUDModeDeterminate;
-    
+
+	// Set determinate mode
+	HUD.mode = MBProgressHUDModeDeterminate;
+	HUD.determinateStyle = style;
+
 	HUD.delegate = self;
-    HUD.labelText = @"Loading";
-	
+	HUD.labelText = @"Loading";
+
 	// myProgressTask uses the HUD instance to update progress
-    [HUD showWhileExecuting:@selector(myProgressTask) onTarget:self withObject:nil animated:YES];
+	[HUD showWhileExecuting:@selector(myProgressTask) onTarget:self withObject:nil animated:YES];
 }
 
 - (IBAction)showWithCustomView:(id)sender {

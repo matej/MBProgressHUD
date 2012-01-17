@@ -35,7 +35,7 @@
 typedef enum {
     /** Progress is shown using an UIActivityIndicatorView. This is the default. */
     MBProgressHUDModeIndeterminate,
-    /** Progress is shown using a MBRoundProgressView. */
+    /** Progress is shown using a MBRoundProgressView or UIProgressView. */
 	MBProgressHUDModeDeterminate,
 	/** Shows a custom view */
 	MBProgressHUDModeCustomView
@@ -47,6 +47,11 @@ typedef enum {
     /** Opacity + scale animation */
     MBProgressHUDAnimationZoom
 } MBProgressHUDAnimation;
+
+typedef enum {
+  MBDeterminateStyleRound,
+  MBDeterminateStyleBar
+} MBDeterminateStyle;
 
 /////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -72,6 +77,7 @@ typedef enum {
 	
 	MBProgressHUDMode mode;
     MBProgressHUDAnimation animationType;
+	MBDeterminateStyle determinateStyle;
 	
 	SEL methodForExecution;
 	id targetForExecution;
@@ -181,6 +187,14 @@ typedef enum {
  * @see MBProgressHUDAnimation
  */
 @property (assign) MBProgressHUDAnimation animationType;
+
+/**
+ * The style that should be used for the progress indicator if the operation
+ * mode is MBProgressHUDModeDeterminate. The default is MBDeterminateStyleRound.
+ *
+ * @see MBDeterminateStyle
+ */
+@property (assign) MBDeterminateStyle determinateStyle;
 
 /** 
  * The HUD delegate object. If set the delegate will receive hudWasHidden callbacks when the HUD was hidden. The

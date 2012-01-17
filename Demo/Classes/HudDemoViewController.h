@@ -19,12 +19,16 @@
 - (IBAction)showSimple:(id)sender;
 - (IBAction)showWithLabel:(id)sender;
 - (IBAction)showWithDetailsLabel:(id)sender;
-- (IBAction)showWithLabelDeterminate:(id)sender;
+- (IBAction)showWithLabelDeterminateRound:(id)sender;
+- (IBAction)showWithLabelDeterminateBar:(id)sender;
 - (IBAction)showWithCustomView:(id)sender;
 - (IBAction)showWithLabelMixed:(id)sender;
 - (IBAction)showUsingBlocks:(id)sender;
 - (IBAction)showOnWindow:(id)sender;
 - (IBAction)showURL:(id)sender;
+- (IBAction)showWithGradient:(id)sender;
+
+- (void)showWithLabelDeterminateStyle:(MBDeterminateStyle)style;
 
 - (void)myTask;
 - (void)myProgressTask;

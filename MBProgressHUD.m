@@ -25,6 +25,7 @@
 - (void)hideDelayed:(NSNumber *)animated;
 - (void)launchExecution;
 - (void)cleanUp;
+- (void)updateOnIndicatorTypeChange;
 
 @property (retain) UIView *indicator;
 @property (assign) float width;
@@ -78,6 +79,29 @@
 	
     mode = newMode;
 	
+    [self updateOnIndicatorTypeChange];
+}
+
+- (MBProgressHUDMode)mode {
+	return mode;
+}
+
+- (void)setDeterminateStyle:(MBDeterminateStyle)newStyle {
+    // Dont change style if it wasn't actually changed to prevent flickering
+    if (determinateStyle && (determinateStyle == newStyle)) {
+        return;
+    }
+
+    determinateStyle = newStyle;
+
+   [self updateOnIndicatorTypeChange];
+}
+
+- (MBDeterminateStyle)determinateStyle {
+	return determinateStyle;
+}
+
+- (void)updateOnIndicatorTypeChange {
 	if ([NSThread isMainThread]) {
 		[self updateIndicators];
 		[self setNeedsLayout];
@@ -87,10 +111,6 @@
 		[self performSelectorOnMainThread:@selector(setNeedsLayout) withObject:nil waitUntilDone:NO];
 		[self performSelectorOnMainThread:@selector(setNeedsDisplay) withObject:nil waitUntilDone:NO];
 	}
-}
-
-- (MBProgressHUDMode)mode {
-	return mode;
 }
 
 - (void)setLabelText:(NSString *)newText {
@@ -162,7 +182,11 @@
 }
 
 - (void)updateProgress {
-    [(MBRoundProgressView *)indicator setProgress:progress];
+    if (self.determinateStyle == MBDeterminateStyleRound) {
+      [(MBRoundProgressView *)indicator setProgress:progress];
+    } else {
+      [(UIProgressView *)indicator setProgress:progress];
+    }
 }
 
 - (void)updateIndicators {
@@ -171,7 +195,11 @@
     }
 	
     if (mode == MBProgressHUDModeDeterminate) {
-        self.indicator = [[[MBRoundProgressView alloc] init] autorelease];
+        if (self.determinateStyle == MBDeterminateStyleRound) {
+            self.indicator = [[[MBRoundProgressView alloc] init] autorelease];
+        } else {
+          self.indicator = [[[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault] autorelease];
+        }
     }
     else if (mode == MBProgressHUDModeCustomView && self.customView != nil){
         self.indicator = self.customView;
@@ -251,6 +279,7 @@
         // Set default values for properties
         self.animationType = MBProgressHUDAnimationFade;
         self.mode = MBProgressHUDModeIndeterminate;
+        self.determinateStyle = MBDeterminateStyleRound;
         self.labelText = nil;
         self.detailsLabelText = nil;
         self.opacity = 0.8f;
