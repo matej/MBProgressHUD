@@ -620,8 +620,11 @@
 
 - (void)showUsingAnimation:(BOOL)animated {
     self.alpha = 0.0f;
-    if (animated && animationType == MBProgressHUDAnimationZoom) {
+    if (animated && animationType == MBProgressHUDAnimationZoomIn) {
         self.transform = CGAffineTransformConcat(rotationTransform, CGAffineTransformMakeScale(1.5f, 1.5f));
+    }
+    else if (animated && animationType == MBProgressHUDAnimationZoomOut) {
+        self.transform = CGAffineTransformConcat(rotationTransform, CGAffineTransformMakeScale(0.5f, 0.5f));
     }
     
 	self.showStarted = [NSDate date];
@@ -630,7 +633,7 @@
         [UIView beginAnimations:nil context:NULL];
         [UIView setAnimationDuration:0.30];
         self.alpha = 1.0f;
-        if (animationType == MBProgressHUDAnimationZoom) {
+        if (animationType == MBProgressHUDAnimationZoomIn || animationType == MBProgressHUDAnimationZoomOut) {
             self.transform = rotationTransform;
         }
         [UIView commitAnimations];
@@ -649,8 +652,11 @@
         [UIView setAnimationDidStopSelector:@selector(animationFinished: finished: context:)];
         // 0.02 prevents the hud from passing through touches during the animation the hud will get completely hidden
         // in the done method
-        if (animationType == MBProgressHUDAnimationZoom) {
+        if (animationType == MBProgressHUDAnimationZoomIn) {
             self.transform = CGAffineTransformConcat(rotationTransform, CGAffineTransformMakeScale(0.5f, 0.5f));
+        }
+        else if (animationType == MBProgressHUDAnimationZoomOut) {
+            self.transform = CGAffineTransformConcat(rotationTransform, CGAffineTransformMakeScale(1.5f, 1.5f));
         }
         self.alpha = 0.02f;
         [UIView commitAnimations];
