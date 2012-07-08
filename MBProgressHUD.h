@@ -397,6 +397,13 @@ typedef void (^MBProgressHUDCompletionBlock)();
  */
 @property (assign, getter = isSquare) BOOL square;
 
+/**
+ * Allow the HUD to grow smaller than as it was first presented to the user. (For instance,
+ * if you change the label to a shorter string, the HUD will become smaller.) Defaults to YES.
+ * Set to NO and the HUD will never get smaller on screen if you use a shorter string.
+ */
+@property (assign) BOOL allowSizeToShrink;
+
 @end
 
 
