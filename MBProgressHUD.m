@@ -92,6 +92,7 @@ static const CGFloat kDetailsLabelFontSize = 12.f;
 @synthesize detailsLabelText;
 @synthesize progress;
 @synthesize size;
+@synthesize allowSizeToShrink;
 #if NS_BLOCKS_AVAILABLE
 @synthesize completionBlock;
 #endif
@@ -555,7 +556,14 @@ static const CGFloat kDetailsLabelFontSize = 12.f;
 		totalSize.height = minSize.height;
 	}
 	
-	self.size = totalSize;
+	if (self.allowSizeToShrink) {
+		self.size = totalSize;
+	} else {
+		CGSize newSize = CGSizeZero;
+		newSize.width = MAX(self.size.width, totalSize.width);
+		newSize.height = MAX(self.size.height, totalSize.height);
+		self.size = newSize;
+	}
 }
 
 #pragma mark BG Drawing
