@@ -81,6 +81,7 @@ static const CGFloat kDetailsLabelFontSize = 12.f;
 @synthesize delegate;
 @synthesize opacity;
 @synthesize color;
+@synthesize strokeColor;
 @synthesize labelFont;
 @synthesize labelColor;
 @synthesize detailsLabelFont;
@@ -172,6 +173,7 @@ static const CGFloat kDetailsLabelFontSize = 12.f;
 		self.detailsLabelText = nil;
 		self.opacity = 0.8f;
 		self.color = nil;
+		self.strokeColor = nil;
 		self.labelFont = [UIFont boldSystemFontOfSize:kLabelFontSize];
 		self.labelColor = [UIColor whiteColor];
 		self.detailsLabelFont = [UIFont boldSystemFontOfSize:kDetailsLabelFontSize];
@@ -222,6 +224,7 @@ static const CGFloat kDetailsLabelFontSize = 12.f;
 	[self unregisterFromKVO];
 #if !__has_feature(objc_arc)
 	[color release];
+	[strokeColor release];
 	[indicator release];
 	[label release];
 	[detailsLabel release];
@@ -640,7 +643,12 @@ static const CGFloat kDetailsLabelFontSize = 12.f;
 		CGContextSetGrayFillColor(context, 0.0f, self.opacity);
 	}
 
-	
+	// Set stroke color
+	if (self.strokeColor) {
+		CGContextSetStrokeColorWithColor(context, self.strokeColor.CGColor);
+	}
+
+
 	// Center HUD
 	CGRect allRect = self.bounds;
 	// Draw rounded HUD backgroud rect
@@ -654,7 +662,12 @@ static const CGFloat kDetailsLabelFontSize = 12.f;
 	CGContextAddArc(context, CGRectGetMinX(boxRect) + radius, CGRectGetMaxY(boxRect) - radius, radius, (float)M_PI / 2, (float)M_PI, 0);
 	CGContextAddArc(context, CGRectGetMinX(boxRect) + radius, CGRectGetMinY(boxRect) + radius, radius, (float)M_PI, 3 * (float)M_PI / 2, 0);
 	CGContextClosePath(context);
-	CGContextFillPath(context);
+
+	if (self.strokeColor) {
+		CGContextDrawPath(context, kCGPathFillStroke);
+	} else {
+		CGContextFillPath(context);
+	}
 
 	UIGraphicsPopContext();
 }

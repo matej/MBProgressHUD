@@ -334,6 +334,14 @@ typedef void (^MBProgressHUDCompletionBlock)();
  */
 @property (MB_STRONG) UIColor *color;
 
+/**
+ * The border color of the HUD window. Defaults to nil. If this property is set, the stroke color
+ * is set using this UIColor.
+ * Using retain because performing copy on UIColor base colors (like [UIColor greenColor]) cause
+ * problems with the copyZone.
+ */
+@property (MB_STRONG) UIColor *strokeColor;
+
 /** 
  * The x-axis offset of the HUD relative to the centre of the superview. 
  */
