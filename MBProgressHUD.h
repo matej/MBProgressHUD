@@ -361,6 +361,11 @@ typedef void (^MBProgressHUDCompletionBlock)();
  */
 @property (assign) BOOL dimBackground;
 
+/**
+ * The intensity of the background dim. A value ranging from 0.0f to 1.0f (default)
+ */
+@property (assign) float dimIntensity;
+
 /*
  * Grace period is the time (in seconds) that the invoked method may be run without 
  * showing the HUD. If the task finishes before the grace time runs out, the HUD will
