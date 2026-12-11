@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches: [master, matej/github-actions] # TEMP: drop before upstream PR
   pull_request:
   workflow_dispatch:
 
